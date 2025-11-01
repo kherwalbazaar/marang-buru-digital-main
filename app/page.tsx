@@ -3,87 +3,19 @@
 import { useState } from "react"
 import { Search, Heart, ShoppingCart, User, Menu } from "lucide-react"
 import Image from "next/image"
+import { newArrivals } from "../lib/new-arrivals"
+import { halloweenBooks } from "../lib/halloween-books"
+import { bestSellers } from "../lib/best-sellers"
+import { trendingBooks } from "../lib/trending-books"
+import { internationalBestsellers } from "../lib/international-bestsellers"
 
 const DEFAULT_IMAGE = "https://ik.imagekit.io/kherwalbazaar/Guru%20baba?updatedAt=1761987352122"
 
 const NewArrivalsSection = () => {
-  const books = [
-    {
-      id: 1,
-      title: "Katabasis",
-      author: "R.F. Kuang",
-      price: 433,
-      originalPrice: 699,
-      discount: 38,
-      image: "/red-book-cover-katabasis.jpg",
-    },
-    {
-      id: 2,
-      title: "GCSE Combined Science AQA",
-      author: "CGP Books",
-      price: 1386,
-      originalPrice: 1507,
-      discount: 8,
-      image: "/burgundy-exam-guide.jpg",
-    },
-    {
-      id: 3,
-      title: "GCSE Combined Science AQA",
-      author: "CGP Books",
-      price: 2240,
-      originalPrice: 2409,
-      discount: 7,
-      image: "/black-exam-book.jpg",
-    },
-    {
-      id: 4,
-      title: "Speech Acts",
-      author: "Geeta Kapur",
-      price: 736,
-      originalPrice: 995,
-      discount: 26,
-      image: "/brown-beige-abstract-art.jpg",
-    },
-    {
-      id: 5,
-      title: "End Game",
-      author: "Jeffrey Archer",
-      price: 319,
-      originalPrice: 499,
-      discount: 36,
-      image: "/teal-blue-book-cover.jpg",
-    },
-    {
-      id: 6,
-      title: "Breath",
-      author: "Prem Rawat",
-      price: 206,
-      originalPrice: 299,
-      discount: 31,
-      image: "/light-blue-spiritual-book.jpg",
-    },
-    {
-      id: 7,
-      title: "One Golden Summer",
-      author: "Carley Fortune",
-      price: 455,
-      originalPrice: 599,
-      discount: 24,
-      image: "/blue-beach-summer-book.jpg",
-    },
-    {
-      id: 8,
-      title: "Visual Guide Our Universe",
-      author: "Susanne Stem",
-      price: 363,
-      originalPrice: 595,
-      discount: 39,
-      image: "/colorful-universe-space.jpg",
-    },
-  ]
+  const books = newArrivals
 
   return (
-    <div className="py-8">
+    <div id="new-arrivals" className="py-8">
       <div className="max-w-7xl mx-auto px-4">
         <div className="flex justify-between items-center mb-6">
           <h2 className="text-3xl font-serif">New Arrivals</h2>
@@ -92,7 +24,9 @@ const NewArrivalsSection = () => {
           </a>
         </div>
         <div className="grid grid-cols-4 gap-6">
-          {books.map((book) => (
+          {[...books]
+            .sort((a, b) => b.id - a.id)
+            .map((book) => (
             <div key={book.id} className="group">
               <div className="relative mb-4 bg-gray-100 rounded-lg overflow-hidden aspect-[3/4]">
                 <Image
@@ -119,6 +53,37 @@ const NewArrivalsSection = () => {
                 <span className="text-red-600 font-bold">₹{book.price}</span>
                 <span className="line-through text-gray-500 text-sm">₹{book.originalPrice}</span>
               </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  )
+}
+
+const SimpleGridSection = ({ id, title }) => {
+  const items = Array.from({ length: 8 }, (_, i) => ({ title: `${title} Item ${i + 1}` }))
+  return (
+    <div id={id} className="py-8">
+      <div className="max-w-7xl mx-auto px-4">
+        <div className="flex justify-between items-center mb-6">
+          <h2 className="text-3xl font-serif">{title}</h2>
+          <a href="#" className="text-red-600 font-semibold hover:underline">
+            See All
+          </a>
+        </div>
+        <div className="grid grid-cols-4 gap-6">
+          {items.map((it, idx) => (
+            <div key={idx} className="group bg-white rounded-lg p-4">
+              <div className="relative mb-4 bg-gray-100 rounded-lg overflow-hidden aspect-[3/4]">
+                <Image
+                  src={DEFAULT_IMAGE}
+                  alt={it.title}
+                  fill
+                  className="object-cover group-hover:scale-105 transition-transform"
+                />
+              </div>
+              <h3 className="font-serif text-sm font-semibold mb-1 line-clamp-2">{it.title}</h3>
             </div>
           ))}
         </div>
@@ -176,75 +141,10 @@ const PromobannerSection = ({ title, image1, image2, bgColor }) => {
 }
 
 const BestSellersSection = () => {
-  const books = [
-    {
-      title: "Deep Work: Rules For Focused",
-      author: "Cal Newport",
-      price: 271,
-      originalPrice: 399,
-      discount: 32,
-      image: "/deep-work-minimalist-book.jpg",
-    },
-    {
-      title: "My First Library: Boxset of 10 Board",
-      author: "",
-      price: 480,
-      originalPrice: 750,
-      discount: 36,
-      image: "/colorful-kids-books.jpg",
-    },
-    {
-      title: "Atomic Habits",
-      author: "James Clear",
-      price: 620,
-      originalPrice: 899,
-      discount: 31,
-      image: "/atomic-habits-blue-orange.jpg",
-    },
-    {
-      title: "My First Book of Patterns Pencil",
-      author: "No Author",
-      price: 136,
-      originalPrice: 149,
-      discount: 9,
-      image: "/colorful-patterns-book.jpg",
-    },
-    {
-      title: "My First 365 Coloring Book",
-      author: "",
-      price: 303,
-      originalPrice: 399,
-      discount: 24,
-      image: "/365-coloring-activity.jpg",
-    },
-    {
-      title: "Animals Tales From Panchatantra",
-      author: "",
-      price: 262,
-      originalPrice: 349,
-      discount: 25,
-      image: "/panchatantra-animals.jpg",
-    },
-    {
-      title: "1001 Ultimate Brain Booster",
-      author: "",
-      price: 339,
-      originalPrice: 499,
-      discount: 32,
-      image: "/brain-booster-activities.jpg",
-    },
-    {
-      title: "Mandala",
-      author: "",
-      price: 799,
-      originalPrice: 963,
-      discount: 17,
-      image: DEFAULT_IMAGE,
-    },
-  ]
+  const books = bestSellers
 
   return (
-    <div className="py-8 bg-gray-50">
+    <div id="bestsellers" className="py-8 bg-gray-50">
       <div className="max-w-7xl mx-auto px-4">
         <div className="flex justify-between items-center mb-6">
           <h2 className="text-3xl font-serif">Best Sellers</h2>
@@ -288,72 +188,7 @@ const BestSellersSection = () => {
 }
 
 const HalloweenBooksSection = () => {
-  const books = [
-    {
-      title: "Ghosts of the Silent Hills",
-      author: "ANITA KRISH...",
-      price: 207,
-      originalPrice: 249,
-      discount: 17,
-      image: DEFAULT_IMAGE,
-    },
-    {
-      title: "The Seven Year Slip",
-      author: "Ashley Poston",
-      price: 319,
-      originalPrice: 499,
-      discount: 36,
-      image: DEFAULT_IMAGE,
-    },
-    {
-      title: "Canterville Ghost",
-      author: "Oscar Wilde",
-      price: 129,
-      originalPrice: 0,
-      discount: 0,
-      image: DEFAULT_IMAGE,
-    },
-    {
-      title: "The Shining",
-      author: "Stephen King",
-      price: 383,
-      originalPrice: 599,
-      discount: 36,
-      image: DEFAULT_IMAGE,
-    },
-    {
-      title: "City of Stolen Magic",
-      author: "Sandhya Prab...",
-      price: 333,
-      originalPrice: 450,
-      discount: 26,
-      image: DEFAULT_IMAGE,
-    },
-    {
-      title: "The Witches",
-      author: "Roald Dahl",
-      price: 279,
-      originalPrice: 399,
-      discount: 30,
-      image: DEFAULT_IMAGE,
-    },
-    {
-      title: "Rise of the School for Good and Evil",
-      author: "Soman Chainani",
-      price: 319,
-      originalPrice: 499,
-      discount: 36,
-      image: DEFAULT_IMAGE,
-    },
-    {
-      title: "Ghost of Silent Hills",
-      author: "ANITA KRISH...",
-      price: 207,
-      originalPrice: 249,
-      discount: 17,
-      image: DEFAULT_IMAGE,
-    },
-  ]
+  const books = halloweenBooks
 
   return (
     <div className="py-8">
@@ -404,72 +239,7 @@ const HalloweenBooksSection = () => {
 }
 
 const TrendingSection = () => {
-  const books = [
-    {
-      title: "12 Years: My Messed-up Love",
-      author: "CHETAN BHA...",
-      price: 273,
-      originalPrice: 399,
-      discount: 32,
-      image: DEFAULT_IMAGE,
-    },
-    {
-      title: "Vagabond (VIZBIG Edition), Vol. 1",
-      author: "Takehiko Inoue",
-      price: 1614,
-      originalPrice: 2409,
-      discount: 33,
-      image: DEFAULT_IMAGE,
-    },
-    {
-      title: "The Satanic Verses",
-      author: "Salman Rushdie",
-      price: 1144,
-      originalPrice: 1192,
-      discount: 4,
-      image: DEFAULT_IMAGE,
-    },
-    {
-      title: "Satanic Verses",
-      author: "Salman Rushdie",
-      price: 1340,
-      originalPrice: 1675,
-      discount: 20,
-      image: DEFAULT_IMAGE,
-    },
-    {
-      title: "Yearbook Indian Poetry in English 2023",
-      author: "Virta Agrawal",
-      price: 349,
-      originalPrice: 499,
-      discount: 30,
-      image: DEFAULT_IMAGE,
-    },
-    {
-      title: "Bailey & Love's Short Practice of P. Ronan O'Co...",
-      author: "",
-      price: 4353,
-      originalPrice: 6497,
-      discount: 33,
-      image: DEFAULT_IMAGE,
-    },
-    {
-      title: "White Nights",
-      author: "Ronald Meyer",
-      price: 163,
-      originalPrice: 199,
-      discount: 18,
-      image: DEFAULT_IMAGE,
-    },
-    {
-      title: "Vagabond (VIZBIG Edition), Vol. 2",
-      author: "Takehiko Inoue",
-      price: 1590,
-      originalPrice: 2409,
-      discount: 34,
-      image: DEFAULT_IMAGE,
-    },
-  ]
+  const books = trendingBooks
 
   return (
     <div className="py-8">
@@ -482,42 +252,56 @@ const TrendingSection = () => {
         </div>
         <div className="grid grid-cols-4 gap-6">
           {books.map((book, idx) => (
-            <div key={idx} className="group">
-              <div className="relative mb-4 bg-gray-100 rounded-lg overflow-hidden aspect-[3/4]">
-                <Image
-                  src={book.image || DEFAULT_IMAGE}
-                  alt={book.title}
-                  fill
-                  className="object-cover group-hover:scale-105 transition-transform"
-                />
-                <div className="absolute top-3 right-3 bg-red-600 text-white rounded-full w-12 h-12 flex items-center justify-center font-bold text-sm">
-                  {book.discount}%
+              <div key={idx} className="group">
+                <div className="relative mb-4 bg-gray-100 rounded-lg overflow-hidden aspect-[3/4]">
+                  <Image
+                    src={book.image || DEFAULT_IMAGE}
+                    alt={book.title}
+                    fill
+                    className="object-cover group-hover:scale-105 transition-transform"
+                  />
+                  <div className="absolute top-3 right-3 bg-red-600 text-white rounded-full w-12 h-12 flex items-center justify-center font-bold text-sm">
+                    {book.discount}%
+                  </div>
+                </div>
+                <h3 className="font-serif text-sm font-semibold mb-1 line-clamp-2">{book.title}</h3>
+                <p className="text-gray-600 text-xs mb-3">{book.author}</p>
+                <div className="flex gap-1 mb-3">
+                  {[...Array(5)].map((_, i) => (
+                    <span key={i} className="text-yellow-400">
+                      ★
+                    </span>
+                  ))}
+                </div>
+                <div className="flex gap-2">
+                  <span className="text-red-600 font-bold">₹{book.price}</span>
+                  <span className="line-through text-gray-500 text-sm">₹{book.originalPrice}</span>
                 </div>
               </div>
-              <h3 className="font-serif text-sm font-semibold mb-1 line-clamp-2">{book.title}</h3>
-              <p className="text-gray-600 text-xs mb-3">{book.author}</p>
-              <div className="flex gap-1 mb-3">
-                {[...Array(5)].map((_, i) => (
-                  <span key={i} className="text-yellow-400">
-                    ★
-                  </span>
-                ))}
-              </div>
-              <div className="flex gap-2">
-                <span className="text-red-600 font-bold">₹{book.price}</span>
-                <span className="line-through text-gray-500 text-sm">₹{book.originalPrice}</span>
-              </div>
-            </div>
-          ))}
+            ))}
         </div>
       </div>
     </div>
   )
 }
 
+const NewArrivalsSection2_UNUSED = () => {
+  return null
+}
+
 export default function BooksWagonHome() {
   const [cartItems, setCartItems] = useState(0)
   const [searchQuery, setSearchQuery] = useState("")
+  const navIdMap = {
+    "New Arrivals": "new-arrivals",
+    "Box Sets": "box-sets",
+    "Bestsellers": "bestsellers",
+    "Fiction Books": "fiction-books",
+    "Award Winners": "award-winners",
+    "Featured Authors": "featured-authors",
+    "Today's Deal": "todays-deal",
+    "Request a Book": "request-a-book",
+  }
 
   return (
     <div className="min-h-screen bg-white">
@@ -526,16 +310,19 @@ export default function BooksWagonHome() {
         <div className="max-w-7xl mx-auto px-4 py-4">
           <div className="flex items-center justify-between mb-6">
             {/* Logo */}
-            <div className="w-20 h-20 rounded-full bg-red-600 flex items-center justify-center flex-shrink-0">
-              <div className="text-white text-center">
-                <div className="text-lg font-bold">BOOKS</div>
-                <div className="text-xs font-bold">WAGON</div>
-              </div>
+            <div className="w-20 h-20 rounded-full overflow-hidden flex-shrink-0">
+              <Image
+                src="https://ik.imagekit.io/kherwalbazaar/New%20LogoDF.jpg?updatedAt=1761990520053"
+                alt="Logo"
+                width={80}
+                height={80}
+                className="w-full h-full object-cover"
+              />
             </div>
 
             {/* Search Bar */}
             <div className="flex-1 mx-6 max-w-2xl">
-              <div className="flex shadow-sm">
+              <div suppressHydrationWarning className="flex shadow-sm">
                 <input
                   type="text"
                   placeholder="Search By Title, Author, Publisher Or ISBN"
@@ -568,7 +355,7 @@ export default function BooksWagonHome() {
           </div>
 
           {/* Navigation Menu */}
-          <nav className="flex items-center gap-8 border-t border-b border-gray-200 py-4 text-sm">
+          <nav suppressHydrationWarning className="flex items-center gap-8 border-t border-b border-gray-200 py-4 text-sm">
             <button className="font-semibold hover:text-red-600 flex items-center gap-1 transition">
               <Menu className="w-5 h-5" />
               Book ▼
@@ -583,7 +370,7 @@ export default function BooksWagonHome() {
               "Today's Deal",
               "Request a Book",
             ].map((item) => (
-              <a key={item} href="#" className="hover:text-red-600 whitespace-nowrap transition">
+              <a key={item} href={`#${navIdMap[item] || ''}`} className="hover:text-red-600 whitespace-nowrap transition">
                 {item}
               </a>
             ))}
@@ -602,6 +389,7 @@ export default function BooksWagonHome() {
 
       {/* Main Sections */}
       <NewArrivalsSection />
+      <SimpleGridSection id="box-sets" title="Box Sets" />
 
       {/* Category Showcase with Gradients */}
       <div className="max-w-7xl mx-auto px-4 py-8 space-y-6">
@@ -721,6 +509,11 @@ export default function BooksWagonHome() {
 
       {/* Best Sellers Section */}
       <BestSellersSection />
+      <SimpleGridSection id="fiction-books" title="Fiction Books" />
+      <SimpleGridSection id="award-winners" title="Award Winners" />
+      <SimpleGridSection id="featured-authors" title="Featured Authors" />
+      <SimpleGridSection id="todays-deal" title="Today's Deal" />
+      <SimpleGridSection id="request-a-book" title="Request a Book" />
 
       {/* International Bestsellers */}
       <div className="py-8">
@@ -732,16 +525,7 @@ export default function BooksWagonHome() {
             </a>
           </div>
           <div className="grid grid-cols-4 gap-6">
-            {[
-              { title: "The Kid Who Came from Space", author: "Ross Welford", price: 0, discount: 24 },
-              { title: "The Magic", author: "Rhonda Byrne", price: 0, discount: 38 },
-              { title: "The Body Keeps the Score", author: "", price: 0, discount: 35 },
-              { title: "Secrets of Divine Love", author: "H.IMAM", price: 0, discount: 30 },
-              { title: "We'll Always Have Summer", author: "Jenny H", price: 0, discount: 30 },
-              { title: "The Forest of Enchantment", author: "Chitra Banerjee", price: 0, discount: 36 },
-              { title: "7 Habits of Highly Effective People", author: "Stephen R. Covey", price: 0, discount: 39 },
-              { title: "Crime and Punishment", author: "DOSTOIEVSKY", price: 0, discount: 26 },
-            ].map((book, idx) => (
+            {internationalBestsellers.map((book, idx) => (
               <div key={idx} className="group">
                 <div className="relative mb-4 bg-gray-100 rounded-lg overflow-hidden aspect-[3/4]">
                   <Image
