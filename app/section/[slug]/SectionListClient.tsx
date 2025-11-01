@@ -11,9 +11,9 @@ export default function SectionListClient({ items }: { items: Product[] }) {
 
   return (
     <>
-      <div className="grid grid-cols-4 gap-6">
+      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 sm:gap-6">
         {items.map((book) => (
-          <div key={book.id} className="group bg-white rounded-lg p-4 cursor-pointer" onClick={() => setSelected(book)}>
+          <div key={book.id} className="group bg-white rounded-lg p-3 md:p-4 cursor-pointer" onClick={() => setSelected(book)}>
             <div className="relative mb-4 bg-gray-100 rounded-lg overflow-hidden aspect-[3/4]">
               <Image
                 src={book.image || DEFAULT_IMAGE}
@@ -41,12 +41,12 @@ export default function SectionListClient({ items }: { items: Product[] }) {
 
       {selected && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60" onClick={() => setSelected(null)}>
-          <div className="bg-white w-[90vw] max-w-3xl rounded-lg shadow-lg overflow-hidden" onClick={(e) => e.stopPropagation()}>
-            <div className="flex">
-              <div className="relative w-1/2 min-h-[360px] bg-white">
+          <div className="bg-white w-[95vw] md:w-[90vw] max-w-3xl max-h-[90vh] rounded-md md:rounded-lg shadow-lg overflow-hidden" onClick={(e) => e.stopPropagation()}>
+            <div className="flex flex-col md:flex-row">
+              <div className="relative md:w-1/2 w-full md:min-h-[360px] min-h-[240px] bg-white">
                 <Image src={selected.image || DEFAULT_IMAGE} alt={selected.title} fill className="object-contain p-2" />
               </div>
-              <div className="w-1/2 p-6">
+              <div className="md:w-1/2 w-full p-4 md:p-6">
                 <h3 className="text-2xl font-serif font-bold mb-2">{selected.title}</h3>
                 {selected.author && <p className="text-gray-600 mb-4">by {selected.author}</p>}
                 <div className="flex items-center gap-3 mb-4">

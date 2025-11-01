@@ -16,14 +16,14 @@ const NewArrivalsSection = ({ onSelect }: { onSelect: (p: Product) => void }) =>
 
   return (
     <div id="new-arrivals" className="py-8 bg-gray-50">
-      <div className="max-w-7xl mx-auto px-4">
-        <div className="flex justify-between items-center mb-6">
-          <h2 className="text-3xl font-serif">New Arrivals</h2>
-          <a href="/section/new-arrivals" className="text-red-600 font-semibold hover:underline">
+      <div className="max-w-7xl mx-auto px-3 sm:px-4">
+        <div className="flex justify-between items-center mb-4 sm:mb-6">
+          <h2 className="text-xl sm:text-3xl font-serif">New Arrivals</h2>
+          <a href="/section/new-arrivals" className="text-red-600 font-semibold hover:underline whitespace-nowrap text-sm sm:text-base">
             See All
           </a>
         </div>
-        <div suppressHydrationWarning className="grid grid-cols-4 gap-6">
+        <div suppressHydrationWarning className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 sm:gap-6">
           {displayBooks.map((book) => (
             <div key={book.id} className="group cursor-pointer" onClick={() => onSelect(book)}>
               <div className="relative mb-4 bg-gray-100 rounded-lg overflow-hidden aspect-[3/4]">
@@ -59,20 +59,65 @@ const NewArrivalsSection = ({ onSelect }: { onSelect: (p: Product) => void }) =>
   )
 }
 
+const InternationalSection = ({ onSelect }: { onSelect: (p: Product) => void }) => {
+  const books = internationalBestsellers
+  const total = books.length
+  const snapCount = total >= 8 ? 8 : total >= 4 ? 4 : total
+  const displayBooks = books.slice(0, snapCount)
+
+  return (
+    <div className="py-8">
+      <div className="max-w-7xl mx-auto px-3 sm:px-4">
+        <div className="flex justify-between items-center mb-4 sm:mb-6">
+          <h2 className="text-xl sm:text-3xl font-serif">International Bestseller</h2>
+          <a href="/section/international-bestsellers" className="text-red-600 font-semibold hover:underline whitespace-nowrap text-sm sm:text-base">
+            See All
+          </a>
+        </div>
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 sm:gap-6">
+          {displayBooks.map((book, idx) => (
+            <div key={idx} className="group cursor-pointer" onClick={() => onSelect(book)}>
+              <div className="relative mb-4 bg-gray-100 rounded-lg overflow-hidden aspect-[3/4]">
+                <Image
+                  src={book.image || DEFAULT_IMAGE}
+                  alt={book.title}
+                  fill
+                  className="object-cover group-hover:scale-105 transition-transform"
+                />
+                <div className="absolute top-3 right-3 bg-red-600 text-white rounded-full w-12 h-12 flex items-center justify-center font-bold text-sm">
+                  {book.discount}%
+                </div>
+              </div>
+              <h3 className="font-serif text-sm font-semibold mb-1 line-clamp-2">{book.title}</h3>
+              <p className="text-gray-600 text-xs mb-3">{book.author}</p>
+              <div className="flex gap-2">
+                <span className="text-red-600 font-bold">₹{book.price}</span>
+                {typeof book.originalPrice === 'number' && book.originalPrice > 0 && (
+                  <span className="line-through text-gray-500 text-sm">₹{book.originalPrice}</span>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  )
+}
+
 const SimpleGridSection = ({ id, title }) => {
   const items = Array.from({ length: 8 }, (_, i) => ({ title: `${title} Item ${i + 1}` }))
   return (
     <div id={id} className="py-8 bg-gray-50">
-      <div className="max-w-7xl mx-auto px-4">
-        <div className="flex justify-between items-center mb-6">
-          <h2 className="text-3xl font-serif">{title}</h2>
-          <a href={`/section/${id}`} className="text-red-600 font-semibold hover:underline">
+      <div className="max-w-7xl mx-auto px-3 sm:px-4">
+        <div className="flex justify-between items-center mb-4 sm:mb-6">
+          <h2 className="text-xl sm:text-3xl font-serif">{title}</h2>
+          <a href={`/section/${id}`} className="text-red-600 font-semibold hover:underline whitespace-nowrap text-sm sm:text-base">
             See All
           </a>
         </div>
-        <div className="grid grid-cols-4 gap-6">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 sm:gap-6">
           {items.map((it, idx) => (
-            <div key={idx} className="group bg-white rounded-lg p-4">
+            <div key={idx} className="group bg-white rounded-lg p-3 md:p-4">
               <div className="relative mb-4 bg-gray-100 rounded-lg overflow-hidden aspect-[3/4]">
                 <Image
                   src={DEFAULT_IMAGE}
@@ -140,19 +185,22 @@ const PromobannerSection = ({ title, image1, image2, bgColor }) => {
 
 const BestSellersSection = ({ onSelect }: { onSelect: (p: Product) => void }) => {
   const books = bestSellers
+  const total = books.length
+  const snapCount = total >= 8 ? 8 : total >= 4 ? 4 : total
+  const displayBooks = books.slice(0, snapCount)
 
   return (
     <div id="bestsellers" className="py-8 bg-gray-50">
-      <div className="max-w-7xl mx-auto px-4">
-        <div className="flex justify-between items-center mb-6">
-          <h2 className="text-3xl font-serif">Best Sellers</h2>
-          <a href="/section/bestsellers" className="text-red-600 font-semibold hover:underline">
+      <div className="max-w-7xl mx-auto px-3 sm:px-4">
+        <div className="flex justify-between items-center mb-4 sm:mb-6">
+          <h2 className="text-xl sm:text-3xl font-serif">Best Sellers</h2>
+          <a href="/section/bestsellers" className="text-red-600 font-semibold hover:underline whitespace-nowrap text-sm sm:text-base">
             See All
           </a>
         </div>
-        <div className="grid grid-cols-4 gap-6">
-          {books.map((book, idx) => (
-            <div key={idx} className="group bg-white rounded-lg p-4 cursor-pointer" onClick={() => onSelect(book)}>
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 sm:gap-6">
+          {displayBooks.map((book, idx) => (
+            <div key={idx} className="group bg-white rounded-lg p-3 md:p-4 cursor-pointer" onClick={() => onSelect(book)}>
               <div className="relative mb-4 bg-gray-100 rounded-lg overflow-hidden aspect-[3/4]">
                 <Image
                   src={book.image || DEFAULT_IMAGE}
@@ -187,18 +235,21 @@ const BestSellersSection = ({ onSelect }: { onSelect: (p: Product) => void }) =>
 
 const HalloweenBooksSection = ({ onSelect }: { onSelect: (p: Product) => void }) => {
   const books = halloweenBooks
+  const total = books.length
+  const snapCount = total >= 8 ? 8 : total >= 4 ? 4 : total
+  const displayBooks = books.slice(0, snapCount)
 
   return (
     <div className="py-8">
-      <div className="max-w-7xl mx-auto px-4">
-        <div className="flex justify-between items-center mb-6">
-          <h2 className="text-3xl font-serif">Halloween Books</h2>
-          <a href="/section/halloween-books" className="text-red-600 font-semibold hover:underline">
+      <div className="max-w-7xl mx-auto px-3 sm:px-4">
+        <div className="flex justify-between items-center mb-4 sm:mb-6">
+          <h2 className="text-xl sm:text-3xl font-serif">Halloween Books</h2>
+          <a href="/section/halloween-books" className="text-red-600 font-semibold hover:underline whitespace-nowrap text-sm sm:text-base">
             See All
           </a>
         </div>
         <div className="grid grid-cols-4 gap-6">
-          {books.map((book, idx) => (
+          {displayBooks.map((book, idx) => (
             <div key={idx} className="group cursor-pointer" onClick={() => onSelect(book)}>
               <div className="relative mb-4 bg-gray-100 rounded-lg overflow-hidden aspect-[3/4]">
                 <Image
@@ -238,18 +289,21 @@ const HalloweenBooksSection = ({ onSelect }: { onSelect: (p: Product) => void })
 
 const TrendingSection = ({ onSelect }: { onSelect: (p: Product) => void }) => {
   const books = trendingBooks
+  const total = books.length
+  const snapCount = total >= 8 ? 8 : total >= 4 ? 4 : total
+  const displayBooks = books.slice(0, snapCount)
 
   return (
     <div className="py-8">
-      <div className="max-w-7xl mx-auto px-4">
-        <div className="flex justify-between items-center mb-6">
-          <h2 className="text-3xl font-serif">Now Trending</h2>
-          <a href="/section/trending" className="text-red-600 font-semibold hover:underline">
+      <div className="max-w-7xl mx-auto px-3 sm:px-4">
+        <div className="flex justify-between items-center mb-4 sm:mb-6">
+          <h2 className="text-xl sm:text-3xl font-serif">Now Trending</h2>
+          <a href="/section/trending" className="text-red-600 font-semibold hover:underline whitespace-nowrap text-sm sm:text-base">
             See All
           </a>
         </div>
         <div className="grid grid-cols-4 gap-6">
-          {books.map((book, idx) => (
+          {displayBooks.map((book, idx) => (
               <div key={idx} className="group cursor-pointer" onClick={() => onSelect(book)}>
                 <div className="relative mb-4 bg-gray-100 rounded-lg overflow-hidden aspect-[3/4]">
                   <Image
@@ -291,6 +345,7 @@ export default function BooksWagonHome() {
   const [cartItems, setCartItems] = useState(0)
   const [searchQuery, setSearchQuery] = useState("")
   const [selected, setSelected] = useState<Product | null>(null)
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const navItems = [
     "New Arrivals",
     "Box Sets",
@@ -458,10 +513,15 @@ export default function BooksWagonHome() {
           </div>
 
           {/* Navigation Menu */}
-          <nav suppressHydrationWarning className="flex items-center gap-8 border-t border-b border-gray-200 py-4 text-sm">
-            <div suppressHydrationWarning className="font-semibold flex items-center gap-1 select-none">
+          <nav suppressHydrationWarning className="flex items-center gap-4 md:gap-8 border-t border-b border-gray-200 py-4 text-sm overflow-x-auto">
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(true)}
+              className="md:hidden font-semibold flex items-center gap-1 px-2 py-1 rounded hover:bg-gray-100 active:bg-gray-200"
+            >
               <Menu className="w-5 h-5" />
-            </div>
+              <span>Menu</span>
+            </button>
             {navItems.map((item) => (
               <a
                 key={item}
@@ -476,6 +536,35 @@ export default function BooksWagonHome() {
         </div>
       </header>
 
+      {/* Colorful Banner Carousel */}
+      {/* Mobile Side Menu Drawer */}
+      {mobileMenuOpen && (
+        <div className="fixed inset-0 z-[120] md:hidden" aria-modal onClick={() => setMobileMenuOpen(false)}>
+          <div className="absolute inset-0 bg-black/50" />
+          <aside
+            className="absolute left-0 top-0 h-full w-72 bg-white shadow-xl p-4 flex flex-col"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="text-lg font-semibold">Categories</h3>
+              <button className="text-gray-500" onClick={() => setMobileMenuOpen(false)}>✕</button>
+            </div>
+            <nav className="flex flex-col gap-3">
+              {navItems.map((item) => (
+                <a
+                  key={item}
+                  href={`#${navIdMap[item as NavItem]}`}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="py-2 px-2 rounded hover:bg-gray-100"
+                >
+                  {item}
+                </a>
+              ))}
+            </nav>
+          </aside>
+        </div>
+      )}
+      
       {/* Colorful Banner Carousel */}
       <div className="bg-gradient-to-r from-teal-400 via-yellow-300 to-yellow-400 h-32 flex items-center px-4 overflow-hidden">
         <div className="flex gap-4 animate-scroll">
@@ -614,51 +703,13 @@ export default function BooksWagonHome() {
       <SimpleGridSection id="request-a-book" title="Request a Book" />
 
       {/* International Bestsellers */}
-      <div className="py-8">
-        <div className="max-w-7xl mx-auto px-4">
-          <div className="flex justify-between items-center mb-6">
-            <h2 className="text-3xl font-serif">International Bestseller</h2>
-            <a href="/section/international-bestsellers" className="text-red-600 font-semibold hover:underline">
-              See All
-            </a>
-          </div>
-          <div className="grid grid-cols-4 gap-6">
-            {internationalBestsellers.map((book, idx) => (
-              <div key={idx} className="group cursor-pointer" onClick={() => setSelected(book)}>
-                <div className="relative mb-4 bg-gray-100 rounded-lg overflow-hidden aspect-[3/4]">
-                  <Image
-                    src={book.image || DEFAULT_IMAGE}
-                    alt={book.title}
-                    fill
-                    className="object-cover group-hover:scale-105 transition-transform"
-                  />
-                  <div className="absolute top-3 right-3 bg-red-600 text-white rounded-full w-12 h-12 flex items-center justify-center font-bold text-sm">
-                    {book.discount}%
-                  </div>
-                </div>
-                <h3 className="font-serif text-sm font-semibold mb-1 line-clamp-2">{book.title}</h3>
-                <p className="text-gray-600 text-xs mb-3">{book.author}</p>
-                <div className="flex gap-1 mb-3">
-                  {[...Array(5)].map((_, i) => (
-                    <span key={i} className="text-yellow-400">
-                      ★
-                    </span>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* Halloween Books */}
-      <HalloweenBooksSection onSelect={setSelected} />
+      <InternationalSection onSelect={setSelected} />
 
       {/* Now Trending */}
       <TrendingSection onSelect={setSelected} />
 
       {/* Category Sections at Bottom */}
-      <div className="max-w-7xl mx-auto px-4 py-8 space-y-6 mb-8">
+      <div className="max-w-7xl mx-auto px-3 sm:px-4 py-8 space-y-6 mb-8">
         <CategorySection
           title="BOOKS THAT GIVES GIGGLES, GASPS AND GREAT IDEAS"
           bgGradient="bg-gradient-to-r from-pink-100 to-purple-100"
@@ -694,12 +745,12 @@ export default function BooksWagonHome() {
       {/* Product Detail Modal */}
       {selected && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60" onClick={() => setSelected(null)}>
-          <div className="bg-white w-[90vw] max-w-3xl rounded-lg shadow-lg overflow-hidden" onClick={(e) => e.stopPropagation()}>
-            <div className="flex">
-              <div className="relative w-1/2 min-h-[360px] bg-white">
+          <div className="bg-white w-[95vw] md:w-[90vw] max-w-3xl max-h-[90vh] rounded-md md:rounded-lg shadow-lg overflow-hidden" onClick={(e) => e.stopPropagation()}>
+            <div className="flex flex-col md:flex-row">
+              <div className="relative md:w-1/2 w-full md:min-h-[360px] min-h-[240px] bg-white">
                 <Image src={selected.image || DEFAULT_IMAGE} alt={selected.title} fill className="object-contain p-2" />
               </div>
-              <div className="w-1/2 p-6">
+              <div className="md:w-1/2 w-full p-4 md:p-6">
                 <h3 className="text-2xl font-serif font-bold mb-2">{selected.title}</h3>
                 {selected.author && <p className="text-gray-600 mb-4">by {selected.author}</p>}
                 <div className="flex items-center gap-3 mb-4">
