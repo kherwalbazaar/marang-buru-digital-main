@@ -1,33 +1,31 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { Search, Heart, ShoppingCart, User, Menu } from "lucide-react"
 import Image from "next/image"
-import { newArrivals } from "../lib/new-arrivals"
-import { halloweenBooks } from "../lib/halloween-books"
-import { bestSellers } from "../lib/best-sellers"
-import { trendingBooks } from "../lib/trending-books"
-import { internationalBestsellers } from "../lib/international-bestsellers"
+import { newArrivals, halloweenBooks, bestSellers, internationalBestsellers, trendingProducts as trendingBooks } from "../lib/product"
+import type { Product } from "../lib/product"
 
-const DEFAULT_IMAGE = "https://ik.imagekit.io/kherwalbazaar/Guru%20baba?updatedAt=1761987352122"
+const DEFAULT_IMAGE = "https://ik.imagekit.io/kherwalbazaar/KHERWAL%20BAZAAR/Dular%20Book.png?updatedAt=1762006359972"
 
-const NewArrivalsSection = () => {
+const NewArrivalsSection = ({ onSelect }: { onSelect: (p: Product) => void }) => {
   const books = newArrivals
+  const total = books.length
+  const snapCount = total >= 8 ? 8 : total >= 4 ? 4 : total
+  const displayBooks = books.slice(0, snapCount)
 
   return (
-    <div id="new-arrivals" className="py-8">
+    <div id="new-arrivals" className="py-8 bg-gray-50">
       <div className="max-w-7xl mx-auto px-4">
         <div className="flex justify-between items-center mb-6">
           <h2 className="text-3xl font-serif">New Arrivals</h2>
-          <a href="#" className="text-red-600 font-semibold hover:underline">
+          <a href="/section/new-arrivals" className="text-red-600 font-semibold hover:underline">
             See All
           </a>
         </div>
-        <div className="grid grid-cols-4 gap-6">
-          {[...books]
-            .sort((a, b) => b.id - a.id)
-            .map((book) => (
-            <div key={book.id} className="group">
+        <div suppressHydrationWarning className="grid grid-cols-4 gap-6">
+          {displayBooks.map((book) => (
+            <div key={book.id} className="group cursor-pointer" onClick={() => onSelect(book)}>
               <div className="relative mb-4 bg-gray-100 rounded-lg overflow-hidden aspect-[3/4]">
                 <Image
                   src={book.image || DEFAULT_IMAGE}
@@ -64,11 +62,11 @@ const NewArrivalsSection = () => {
 const SimpleGridSection = ({ id, title }) => {
   const items = Array.from({ length: 8 }, (_, i) => ({ title: `${title} Item ${i + 1}` }))
   return (
-    <div id={id} className="py-8">
+    <div id={id} className="py-8 bg-gray-50">
       <div className="max-w-7xl mx-auto px-4">
         <div className="flex justify-between items-center mb-6">
           <h2 className="text-3xl font-serif">{title}</h2>
-          <a href="#" className="text-red-600 font-semibold hover:underline">
+          <a href={`/section/${id}`} className="text-red-600 font-semibold hover:underline">
             See All
           </a>
         </div>
@@ -140,7 +138,7 @@ const PromobannerSection = ({ title, image1, image2, bgColor }) => {
   )
 }
 
-const BestSellersSection = () => {
+const BestSellersSection = ({ onSelect }: { onSelect: (p: Product) => void }) => {
   const books = bestSellers
 
   return (
@@ -148,13 +146,13 @@ const BestSellersSection = () => {
       <div className="max-w-7xl mx-auto px-4">
         <div className="flex justify-between items-center mb-6">
           <h2 className="text-3xl font-serif">Best Sellers</h2>
-          <a href="#" className="text-red-600 font-semibold hover:underline">
+          <a href="/section/bestsellers" className="text-red-600 font-semibold hover:underline">
             See All
           </a>
         </div>
         <div className="grid grid-cols-4 gap-6">
           {books.map((book, idx) => (
-            <div key={idx} className="group bg-white rounded-lg p-4">
+            <div key={idx} className="group bg-white rounded-lg p-4 cursor-pointer" onClick={() => onSelect(book)}>
               <div className="relative mb-4 bg-gray-100 rounded-lg overflow-hidden aspect-[3/4]">
                 <Image
                   src={book.image || DEFAULT_IMAGE}
@@ -187,7 +185,7 @@ const BestSellersSection = () => {
   )
 }
 
-const HalloweenBooksSection = () => {
+const HalloweenBooksSection = ({ onSelect }: { onSelect: (p: Product) => void }) => {
   const books = halloweenBooks
 
   return (
@@ -195,13 +193,13 @@ const HalloweenBooksSection = () => {
       <div className="max-w-7xl mx-auto px-4">
         <div className="flex justify-between items-center mb-6">
           <h2 className="text-3xl font-serif">Halloween Books</h2>
-          <a href="#" className="text-red-600 font-semibold hover:underline">
+          <a href="/section/halloween-books" className="text-red-600 font-semibold hover:underline">
             See All
           </a>
         </div>
         <div className="grid grid-cols-4 gap-6">
           {books.map((book, idx) => (
-            <div key={idx} className="group">
+            <div key={idx} className="group cursor-pointer" onClick={() => onSelect(book)}>
               <div className="relative mb-4 bg-gray-100 rounded-lg overflow-hidden aspect-[3/4]">
                 <Image
                   src={book.image || DEFAULT_IMAGE}
@@ -238,7 +236,7 @@ const HalloweenBooksSection = () => {
   )
 }
 
-const TrendingSection = () => {
+const TrendingSection = ({ onSelect }: { onSelect: (p: Product) => void }) => {
   const books = trendingBooks
 
   return (
@@ -246,13 +244,13 @@ const TrendingSection = () => {
       <div className="max-w-7xl mx-auto px-4">
         <div className="flex justify-between items-center mb-6">
           <h2 className="text-3xl font-serif">Now Trending</h2>
-          <a href="#" className="text-red-600 font-semibold hover:underline">
+          <a href="/section/trending" className="text-red-600 font-semibold hover:underline">
             See All
           </a>
         </div>
         <div className="grid grid-cols-4 gap-6">
           {books.map((book, idx) => (
-              <div key={idx} className="group">
+              <div key={idx} className="group cursor-pointer" onClick={() => onSelect(book)}>
                 <div className="relative mb-4 bg-gray-100 rounded-lg overflow-hidden aspect-[3/4]">
                   <Image
                     src={book.image || DEFAULT_IMAGE}
@@ -292,7 +290,20 @@ const NewArrivalsSection2_UNUSED = () => {
 export default function BooksWagonHome() {
   const [cartItems, setCartItems] = useState(0)
   const [searchQuery, setSearchQuery] = useState("")
-  const navIdMap = {
+  const [selected, setSelected] = useState<Product | null>(null)
+  const navItems = [
+    "New Arrivals",
+    "Box Sets",
+    "Bestsellers",
+    "Fiction Books",
+    "Award Winners",
+    "Featured Authors",
+    "Today's Deal",
+    "Request a Book",
+  ] as const
+  type NavItem = typeof navItems[number]
+  const [activeNav, setActiveNav] = useState<NavItem>("New Arrivals")
+  const navIdMap: Record<NavItem, string> = {
     "New Arrivals": "new-arrivals",
     "Box Sets": "box-sets",
     "Bestsellers": "bestsellers",
@@ -302,6 +313,97 @@ export default function BooksWagonHome() {
     "Today's Deal": "todays-deal",
     "Request a Book": "request-a-book",
   }
+
+  // Scroll spy using IntersectionObserver: highlight section with highest intersection ratio
+  useEffect(() => {
+    const idToTitle: Record<string, string> = Object.fromEntries(
+      Object.entries(navIdMap).map(([title, id]) => [id, title])
+    )
+    const ratios: Record<string, number> = {}
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const id = entry.target.getAttribute('id') || ''
+          ratios[id] = entry.isIntersecting ? entry.intersectionRatio : 0
+        })
+        let best = Object.entries(ratios)
+          .sort((a, b) => b[1] - a[1])
+          .find(([, r]) => r > 0)
+
+        // Fallback: choose the section closest to the top if none intersect enough
+        if (!best) {
+          let bestId = ''
+          let bestDist = Number.POSITIVE_INFINITY
+          Object.values(navIdMap).forEach((id) => {
+            const el = document.getElementById(id)
+            if (!el) return
+            const rect = el.getBoundingClientRect()
+            const dist = Math.abs(rect.top - 120)
+            if (rect.bottom > 120 && dist < bestDist) {
+              bestDist = dist
+              bestId = id
+            }
+          })
+          if (bestId) best = [bestId, 0]
+        }
+
+        if (best) {
+          const [bestId] = best
+          const title = idToTitle[bestId] as NavItem | undefined
+          if (title) {
+            setActiveNav((prev) => (prev !== title ? title : prev))
+          }
+        }
+      },
+      {
+        root: null,
+        // Account for sticky header and keep section in view longer
+        rootMargin: '-140px 0px -40% 0px',
+        threshold: [0.1, 0.25, 0.5, 0.75, 0.9],
+      }
+    )
+
+    const observed: Element[] = []
+    Object.values(navIdMap).forEach((id) => {
+      const el = document.getElementById(id)
+      if (el) {
+        ratios[id] = 0
+        observer.observe(el)
+        observed.push(el)
+      }
+    })
+
+    const recomputeByPosition = () => {
+      let bestId = ''
+      let bestDist = Number.POSITIVE_INFINITY
+      Object.values(navIdMap).forEach((id) => {
+        const el = document.getElementById(id)
+        if (!el) return
+        const rect = el.getBoundingClientRect()
+        const dist = Math.abs(rect.top - 120)
+        if (rect.bottom > 120 && dist < bestDist) {
+          bestDist = dist
+          bestId = id
+        }
+      })
+      if (bestId) {
+        const title = Object.entries(navIdMap).find(([, id]) => id === bestId)?.[0] as NavItem | undefined
+        if (title) setActiveNav((prev) => (prev !== title ? title : prev))
+      }
+    }
+
+    window.addEventListener('resize', recomputeByPosition, { passive: true })
+    window.addEventListener('load', recomputeByPosition)
+
+    return () => {
+      observed.forEach((el) => observer.unobserve(el))
+      observer.disconnect()
+      window.removeEventListener('resize', recomputeByPosition)
+      window.removeEventListener('load', recomputeByPosition)
+    }
+  }, [navIdMap])
+
 
   return (
     <div className="min-h-screen bg-white">
@@ -328,9 +430,10 @@ export default function BooksWagonHome() {
                   placeholder="Search By Title, Author, Publisher Or ISBN"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
+                  suppressHydrationWarning
                   className="flex-1 px-4 py-3 border border-gray-300 text-sm focus:outline-none"
                 />
-                <button className="bg-red-600 text-white px-6 py-3 hover:bg-red-700 flex items-center justify-center">
+                <button suppressHydrationWarning className="bg-red-600 text-white px-6 py-3 hover:bg-red-700 flex items-center justify-center">
                   <Search className="w-5 h-5" />
                 </button>
               </div>
@@ -356,21 +459,16 @@ export default function BooksWagonHome() {
 
           {/* Navigation Menu */}
           <nav suppressHydrationWarning className="flex items-center gap-8 border-t border-b border-gray-200 py-4 text-sm">
-            <button className="font-semibold hover:text-red-600 flex items-center gap-1 transition">
+            <div suppressHydrationWarning className="font-semibold flex items-center gap-1 select-none">
               <Menu className="w-5 h-5" />
-              Book ▼
-            </button>
-            {[
-              "New Arrivals",
-              "Box Sets",
-              "Bestsellers",
-              "Fiction Books",
-              "Award Winners",
-              "Featured Authors",
-              "Today's Deal",
-              "Request a Book",
-            ].map((item) => (
-              <a key={item} href={`#${navIdMap[item] || ''}`} className="hover:text-red-600 whitespace-nowrap transition">
+            </div>
+            {navItems.map((item) => (
+              <a
+                key={item}
+                href={`#${navIdMap[item as NavItem]}`}
+                onClick={() => setActiveNav(item as NavItem)}
+                className={`whitespace-nowrap transition hover:text-red-600 ${activeNav === item ? 'text-red-600 font-semibold underline' : ''}`}
+              >
                 {item}
               </a>
             ))}
@@ -388,7 +486,7 @@ export default function BooksWagonHome() {
       </div>
 
       {/* Main Sections */}
-      <NewArrivalsSection />
+      <NewArrivalsSection onSelect={setSelected} />
       <SimpleGridSection id="box-sets" title="Box Sets" />
 
       {/* Category Showcase with Gradients */}
@@ -508,7 +606,7 @@ export default function BooksWagonHome() {
       </div>
 
       {/* Best Sellers Section */}
-      <BestSellersSection />
+      <BestSellersSection onSelect={setSelected} />
       <SimpleGridSection id="fiction-books" title="Fiction Books" />
       <SimpleGridSection id="award-winners" title="Award Winners" />
       <SimpleGridSection id="featured-authors" title="Featured Authors" />
@@ -520,16 +618,16 @@ export default function BooksWagonHome() {
         <div className="max-w-7xl mx-auto px-4">
           <div className="flex justify-between items-center mb-6">
             <h2 className="text-3xl font-serif">International Bestseller</h2>
-            <a href="#" className="text-red-600 font-semibold hover:underline">
+            <a href="/section/international-bestsellers" className="text-red-600 font-semibold hover:underline">
               See All
             </a>
           </div>
           <div className="grid grid-cols-4 gap-6">
             {internationalBestsellers.map((book, idx) => (
-              <div key={idx} className="group">
+              <div key={idx} className="group cursor-pointer" onClick={() => setSelected(book)}>
                 <div className="relative mb-4 bg-gray-100 rounded-lg overflow-hidden aspect-[3/4]">
                   <Image
-                    src={DEFAULT_IMAGE}
+                    src={book.image || DEFAULT_IMAGE}
                     alt={book.title}
                     fill
                     className="object-cover group-hover:scale-105 transition-transform"
@@ -554,10 +652,10 @@ export default function BooksWagonHome() {
       </div>
 
       {/* Halloween Books */}
-      <HalloweenBooksSection />
+      <HalloweenBooksSection onSelect={setSelected} />
 
       {/* Now Trending */}
-      <TrendingSection />
+      <TrendingSection onSelect={setSelected} />
 
       {/* Category Sections at Bottom */}
       <div className="max-w-7xl mx-auto px-4 py-8 space-y-6 mb-8">
@@ -592,6 +690,57 @@ export default function BooksWagonHome() {
           ]}
         />
       </div>
+
+      {/* Product Detail Modal */}
+      {selected && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60" onClick={() => setSelected(null)}>
+          <div className="bg-white w-[90vw] max-w-3xl rounded-lg shadow-lg overflow-hidden" onClick={(e) => e.stopPropagation()}>
+            <div className="flex">
+              <div className="relative w-1/2 min-h-[360px] bg-white">
+                <Image src={selected.image || DEFAULT_IMAGE} alt={selected.title} fill className="object-contain p-2" />
+              </div>
+              <div className="w-1/2 p-6">
+                <h3 className="text-2xl font-serif font-bold mb-2">{selected.title}</h3>
+                {selected.author && <p className="text-gray-600 mb-4">by {selected.author}</p>}
+                <div className="flex items-center gap-3 mb-4">
+                  <span className="text-red-600 text-2xl font-bold">₹{selected.price}</span>
+                  {typeof selected.originalPrice === 'number' && selected.originalPrice > 0 && (
+                    <span className="line-through text-gray-500">₹{selected.originalPrice}</span>
+                  )}
+                  {typeof selected.discount === 'number' && selected.discount > 0 && (
+                    <span className="text-sm bg-red-600 text-white px-2 py-1 rounded">{selected.discount}% OFF</span>
+                  )}
+                </div>
+                {selected.category && <p className="text-sm text-gray-700 mb-2">Category: {selected.category}</p>}
+                {selected.country && <p className="text-sm text-gray-700 mb-6">Country: {selected.country}</p>}
+                <div className="flex gap-3">
+                  <button
+                    className="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700"
+                    onClick={() => {
+                      const phone = '919583252256'
+                      const lines = [
+                        'I want to buy this book',
+                        '',
+                        `Title: ${selected.title}`,
+                        selected.author ? `Author: ${selected.author}` : undefined,
+                        `Price: ₹${selected.price}`,
+                        typeof selected.originalPrice === 'number' && selected.originalPrice > 0 ? `MRP: ₹${selected.originalPrice}` : undefined,
+                        typeof selected.discount === 'number' && selected.discount > 0 ? `Discount: ${selected.discount}%` : undefined,
+                        selected.category ? `Category: ${selected.category}` : undefined,
+                      ].filter(Boolean).join('\n')
+                      const url = `https://wa.me/${phone}?text=${encodeURIComponent(lines)}`
+                      window.open(url, '_blank')
+                    }}
+                  >
+                    Add to Cart
+                  </button>
+                  <button className="border px-4 py-2 rounded" onClick={() => setSelected(null)}>Close</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Footer */}
       <footer className="bg-gray-900 text-white py-12">
