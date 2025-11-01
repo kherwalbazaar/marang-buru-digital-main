@@ -4,6 +4,8 @@ import { useState } from "react"
 import { Search, Heart, ShoppingCart, User, Menu } from "lucide-react"
 import Image from "next/image"
 
+const DEFAULT_IMAGE = "https://ik.imagekit.io/kherwalbazaar/Guru%20baba?updatedAt=1761987352122"
+
 const NewArrivalsSection = () => {
   const books = [
     {
@@ -94,7 +96,7 @@ const NewArrivalsSection = () => {
             <div key={book.id} className="group">
               <div className="relative mb-4 bg-gray-100 rounded-lg overflow-hidden aspect-[3/4]">
                 <Image
-                  src={book.image || "/placeholder.svg"}
+                  src={book.image || DEFAULT_IMAGE}
                   alt={book.title}
                   fill
                   className="object-cover group-hover:scale-105 transition-transform"
@@ -138,7 +140,7 @@ const CategorySection = ({ title, bgGradient, books }) => {
         {books.map((book, idx) => (
           <div key={idx} className="flex-shrink-0 w-24 h-32 bg-gray-300 rounded-lg overflow-hidden">
             <Image
-              src={book || "/placeholder.svg"}
+              src={book || DEFAULT_IMAGE}
               alt="book"
               width={96}
               height={128}
@@ -160,7 +162,7 @@ const PromobannerSection = ({ title, image1, image2, bgColor }) => {
         {[image1, image2].map((img, idx) => (
           <div key={idx} className="w-24 h-32 bg-gray-600 rounded-lg overflow-hidden">
             <Image
-              src={img || "/placeholder.svg"}
+              src={img || DEFAULT_IMAGE}
               alt="promo"
               width={96}
               height={128}
@@ -237,7 +239,7 @@ const BestSellersSection = () => {
       price: 799,
       originalPrice: 963,
       discount: 17,
-      image: "/placeholder.svg?height=300&width=220",
+      image: DEFAULT_IMAGE,
     },
   ]
 
@@ -255,7 +257,7 @@ const BestSellersSection = () => {
             <div key={idx} className="group bg-white rounded-lg p-4">
               <div className="relative mb-4 bg-gray-100 rounded-lg overflow-hidden aspect-[3/4]">
                 <Image
-                  src={book.image || "/placeholder.svg"}
+                  src={book.image || DEFAULT_IMAGE}
                   alt={book.title}
                   fill
                   className="object-cover group-hover:scale-105 transition-transform"
@@ -293,7 +295,7 @@ const HalloweenBooksSection = () => {
       price: 207,
       originalPrice: 249,
       discount: 17,
-      image: "/placeholder.svg?height=300&width=220",
+      image: DEFAULT_IMAGE,
     },
     {
       title: "The Seven Year Slip",
@@ -301,7 +303,7 @@ const HalloweenBooksSection = () => {
       price: 319,
       originalPrice: 499,
       discount: 36,
-      image: "/placeholder.svg?height=300&width=220",
+      image: DEFAULT_IMAGE,
     },
     {
       title: "Canterville Ghost",
@@ -309,7 +311,7 @@ const HalloweenBooksSection = () => {
       price: 129,
       originalPrice: 0,
       discount: 0,
-      image: "/placeholder.svg?height=300&width=220",
+      image: DEFAULT_IMAGE,
     },
     {
       title: "The Shining",
@@ -317,7 +319,7 @@ const HalloweenBooksSection = () => {
       price: 383,
       originalPrice: 599,
       discount: 36,
-      image: "/placeholder.svg?height=300&width=220",
+      image: DEFAULT_IMAGE,
     },
     {
       title: "City of Stolen Magic",
@@ -325,7 +327,7 @@ const HalloweenBooksSection = () => {
       price: 333,
       originalPrice: 450,
       discount: 26,
-      image: "/placeholder.svg?height=300&width=220",
+      image: DEFAULT_IMAGE,
     },
     {
       title: "The Witches",
@@ -333,7 +335,7 @@ const HalloweenBooksSection = () => {
       price: 279,
       originalPrice: 399,
       discount: 30,
-      image: "/placeholder.svg?height=300&width=220",
+      image: DEFAULT_IMAGE,
     },
     {
       title: "Rise of the School for Good and Evil",
@@ -341,7 +343,7 @@ const HalloweenBooksSection = () => {
       price: 319,
       originalPrice: 499,
       discount: 36,
-      image: "/placeholder.svg?height=300&width=220",
+      image: DEFAULT_IMAGE,
     },
     {
       title: "Ghost of Silent Hills",
@@ -349,7 +351,7 @@ const HalloweenBooksSection = () => {
       price: 207,
       originalPrice: 249,
       discount: 17,
-      image: "/placeholder.svg?height=300&width=220",
+      image: DEFAULT_IMAGE,
     },
   ]
 
@@ -367,7 +369,7 @@ const HalloweenBooksSection = () => {
             <div key={idx} className="group">
               <div className="relative mb-4 bg-gray-100 rounded-lg overflow-hidden aspect-[3/4]">
                 <Image
-                  src={book.image || "/placeholder.svg"}
+                  src={book.image || DEFAULT_IMAGE}
                   alt={book.title}
                   fill
                   className="object-cover group-hover:scale-105 transition-transform"
@@ -409,7 +411,7 @@ const TrendingSection = () => {
       price: 273,
       originalPrice: 399,
       discount: 32,
-      image: "/placeholder.svg?height=300&width=220",
+      image: DEFAULT_IMAGE,
     },
     {
       title: "Vagabond (VIZBIG Edition), Vol. 1",
@@ -417,7 +419,7 @@ const TrendingSection = () => {
       price: 1614,
       originalPrice: 2409,
       discount: 33,
-      image: "/placeholder.svg?height=300&width=220",
+      image: DEFAULT_IMAGE,
     },
     {
       title: "The Satanic Verses",
@@ -425,7 +427,7 @@ const TrendingSection = () => {
       price: 1144,
       originalPrice: 1192,
       discount: 4,
-      image: "/placeholder.svg?height=300&width=220",
+      image: DEFAULT_IMAGE,
     },
     {
       title: "Satanic Verses",
@@ -433,7 +435,7 @@ const TrendingSection = () => {
       price: 1340,
       originalPrice: 1675,
       discount: 20,
-      image: "/placeholder.svg?height=300&width=220",
+      image: DEFAULT_IMAGE,
     },
     {
       title: "Yearbook Indian Poetry in English 2023",
@@ -441,7 +443,7 @@ const TrendingSection = () => {
       price: 349,
       originalPrice: 499,
       discount: 30,
-      image: "/placeholder.svg?height=300&width=220",
+      image: DEFAULT_IMAGE,
     },
     {
       title: "Bailey & Love's Short Practice of P. Ronan O'Co...",
@@ -449,7 +451,7 @@ const TrendingSection = () => {
       price: 4353,
       originalPrice: 6497,
       discount: 33,
-      image: "/placeholder.svg?height=300&width=220",
+      image: DEFAULT_IMAGE,
     },
     {
       title: "White Nights",
@@ -457,7 +459,7 @@ const TrendingSection = () => {
       price: 163,
       originalPrice: 199,
       discount: 18,
-      image: "/placeholder.svg?height=300&width=220",
+      image: DEFAULT_IMAGE,
     },
     {
       title: "Vagabond (VIZBIG Edition), Vol. 2",
@@ -465,7 +467,7 @@ const TrendingSection = () => {
       price: 1590,
       originalPrice: 2409,
       discount: 34,
-      image: "/placeholder.svg?height=300&width=220",
+      image: DEFAULT_IMAGE,
     },
   ]
 
@@ -483,7 +485,7 @@ const TrendingSection = () => {
             <div key={idx} className="group">
               <div className="relative mb-4 bg-gray-100 rounded-lg overflow-hidden aspect-[3/4]">
                 <Image
-                  src={book.image || "/placeholder.svg"}
+                  src={book.image || DEFAULT_IMAGE}
                   alt={book.title}
                   fill
                   className="object-cover group-hover:scale-105 transition-transform"
@@ -607,30 +609,34 @@ export default function BooksWagonHome() {
           title="FOR READERS WHO WANT MORE THAN JUST A PLOT"
           bgGradient="bg-gradient-to-r from-blue-100 to-cyan-100"
           books={[
-            "/placeholder.svg?height=128&width=96",
-            "/placeholder.svg?height=128&width=96",
-            "/placeholder.svg?height=128&width=96",
-            "/placeholder.svg?height=128&width=96",
+            DEFAULT_IMAGE,
+            DEFAULT_IMAGE,
+            DEFAULT_IMAGE,
+            DEFAULT_IMAGE,
           ]}
         />
         <CategorySection
           title="HEART LEADS AND THE STORY FOLLOWS..."
           bgGradient="bg-gradient-to-r from-orange-100 to-pink-100"
           books={[
-            "/placeholder.svg?height=128&width=96",
-            "/placeholder.svg?height=128&width=96",
-            "/placeholder.svg?height=128&width=96",
-            "/placeholder.svg?height=128&width=96",
+            DEFAULT_IMAGE,
+            DEFAULT_IMAGE,
+            DEFAULT_IMAGE,
+            DEFAULT_IMAGE,
+            DEFAULT_IMAGE,
+            DEFAULT_IMAGE,
+            DEFAULT_IMAGE,
+            DEFAULT_IMAGE,
           ]}
         />
         <CategorySection
           title="MURDER, MAYHEM & MYSTERY SHELF"
           bgGradient="bg-gradient-to-r from-purple-200 to-pink-200"
           books={[
-            "/placeholder.svg?height=128&width=96",
-            "/placeholder.svg?height=128&width=96",
-            "/placeholder.svg?height=128&width=96",
-            "/placeholder.svg?height=128&width=96",
+            DEFAULT_IMAGE,
+            DEFAULT_IMAGE,
+            DEFAULT_IMAGE,
+            DEFAULT_IMAGE,
           ]}
         />
       </div>
@@ -641,20 +647,20 @@ export default function BooksWagonHome() {
           <div className="grid grid-cols-3 gap-6">
             <PromobannerSection
               title="Mythology Reads"
-              image1="/placeholder.svg?height=128&width=96"
-              image2="/placeholder.svg?height=128&width=96"
+              image1={DEFAULT_IMAGE}
+              image2={DEFAULT_IMAGE}
               bgColor="bg-teal-900/80"
             />
             <PromobannerSection
               title="Hottest Read of 2025"
-              image1="/placeholder.svg?height=128&width=96"
-              image2="/placeholder.svg?height=128&width=96"
+              image1={DEFAULT_IMAGE}
+              image2={DEFAULT_IMAGE}
               bgColor="bg-teal-800/80"
             />
             <PromobannerSection
               title="Pearson Exam Prep Books & More"
-              image1="/placeholder.svg?height=128&width=96"
-              image2="/placeholder.svg?height=128&width=96"
+              image1={DEFAULT_IMAGE}
+              image2={DEFAULT_IMAGE}
               bgColor="bg-teal-700/80"
             />
           </div>
@@ -697,7 +703,7 @@ export default function BooksWagonHome() {
               {[...Array(6)].map((_, i) => (
                 <Image
                   key={i}
-                  src={`/placeholder.svg?height=192&width=144&query=manga+anime+vol+${i + 1}`}
+                  src={DEFAULT_IMAGE}
                   alt="manga"
                   width={144}
                   height={192}
@@ -739,7 +745,7 @@ export default function BooksWagonHome() {
               <div key={idx} className="group">
                 <div className="relative mb-4 bg-gray-100 rounded-lg overflow-hidden aspect-[3/4]">
                   <Image
-                    src={`/placeholder.svg?height=300&width=220&query=bestseller+${book.title.replace(/\s/g, "+")}`}
+                    src={DEFAULT_IMAGE}
                     alt={book.title}
                     fill
                     className="object-cover group-hover:scale-105 transition-transform"
@@ -775,30 +781,30 @@ export default function BooksWagonHome() {
           title="BOOKS THAT GIVES GIGGLES, GASPS AND GREAT IDEAS"
           bgGradient="bg-gradient-to-r from-pink-100 to-purple-100"
           books={[
-            "/placeholder.svg?height=128&width=96",
-            "/placeholder.svg?height=128&width=96",
-            "/placeholder.svg?height=128&width=96",
-            "/placeholder.svg?height=128&width=96",
+            DEFAULT_IMAGE,
+            DEFAULT_IMAGE,
+            DEFAULT_IMAGE,
+            DEFAULT_IMAGE,
           ]}
         />
         <CategorySection
           title="THINK, PLAY AND LEARN"
           bgGradient="bg-gradient-to-r from-orange-100 to-yellow-100"
           books={[
-            "/placeholder.svg?height=128&width=96",
-            "/placeholder.svg?height=128&width=96",
-            "/placeholder.svg?height=128&width=96",
-            "/placeholder.svg?height=128&width=96",
+            DEFAULT_IMAGE,
+            DEFAULT_IMAGE,
+            DEFAULT_IMAGE,
+            DEFAULT_IMAGE,
           ]}
         />
         <CategorySection
           title="THRILL, DRAMA, LOVE AND ACTION"
           bgGradient="bg-gradient-to-r from-blue-100 to-cyan-100"
           books={[
-            "/placeholder.svg?height=128&width=96",
-            "/placeholder.svg?height=128&width=96",
-            "/placeholder.svg?height=128&width=96",
-            "/placeholder.svg?height=128&width=96",
+            DEFAULT_IMAGE,
+            DEFAULT_IMAGE,
+            DEFAULT_IMAGE,
+            DEFAULT_IMAGE,
           ]}
         />
       </div>
